@@ -6,16 +6,26 @@ from pages.products_page import Prooducts
 @pytest.mark.usefixtures("setup")
 class TestCheckout():
     def testCheckout(self):
-        lp = LaunchPage(self.driver)
-        lp.clickMyAccount()
-        lp.clickRegisterTab()
-        # lop=LoginPage(self.driver)
-        # lop.loginPage("abcd@gmail.com","1234s6")
-        # p=Prooducts(self.driver)
+        # lp = LaunchPage(self.driver)
+        # lp.clickMyAccount()
+        # lp.clickRegisterTab()
+        lop=LoginPage(self.driver)
+        lop.clickMyAccount()
+        lop.clickLoginTab()
+        lop.sendUserName("kavya123@gmail.com")
+        lop.sendUserName("123#456")
+        lop.clcikLoginButton()
+        lop.findErrorMessage()
+        p=Prooducts(self.driver)
+        p.productCategorySelection("Phones & PDAs")
+        p.addProductsToCart("iPhone")
         # p.productSelection("Phones & PDAs")
         # p.productAddition("iPhone")
-        # sc=ShoppingCart(self.driver)
+        sc=ShoppingCart(self.driver)
+        sc.clickCartOption()
+        sc.clickCheckoutOption()
         # sc.shoppingCart()
+        
             
         
         
