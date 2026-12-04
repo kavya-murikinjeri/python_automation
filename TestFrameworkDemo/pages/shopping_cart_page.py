@@ -23,17 +23,14 @@ class ShoppingCart(BaseDriver):
     def clickCheckoutOption(self):
         self.getCheckOutOption().click()
         time.sleep(3)
+    
+
+    def productsCheckout(self):
+        self.clickCartOption()
+        self.clickCheckoutOption()
 
 
 
         
-    # def shoppingCart(self):
-    #         # cart total
-    #         cart=self.wait_until_element_is_clickable(By.XPATH,self.cartXpath)
-    #         print(cart.text)
-    #         cart.click()
-
-    #         #Checkout
-    #         checkout = self.wait_until_element_is_clickable(By.XPATH,self.checkoutXpath).click()
-    #         time.sleep(3)
+    
         

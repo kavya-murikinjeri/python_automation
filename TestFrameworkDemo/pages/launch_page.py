@@ -3,7 +3,7 @@ import time
 from base.base_driver import BaseDriver
 
 class LaunchPage(BaseDriver):
-    
+
     # Locators
     MY_ACCOUNT = "//span[normalize-space()='My Account']"
     REGISTER_TAB = "//ul[@class='dropdown-menu dropdown-menu-right']//a[normalize-space()='Register']"
@@ -24,6 +24,10 @@ class LaunchPage(BaseDriver):
     
     def clickRegisterTab(self):
         self.getRegisterTab().click()
+
+    def registerNewUser(self):
+        self.clickMyAccount()
+        self.clickRegisterTab()
 
         
    

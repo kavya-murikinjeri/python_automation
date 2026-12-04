@@ -64,28 +64,10 @@ class LoginPage(BaseDriver):
         else:
             print("Login successfull")
 
-    # def loginPage(self, username, password):
-    #     self.wait_until_element_is_clickable(By.XPATH,self.myAccountXpath).click()
-    #     time.sleep(3)
-    #     login_selection = self.wait_until_element_is_clickable(By.XPATH,self.loginTabXpath).click()
-    #     username_field=self.wait_until_element_is_clickable(By.XPATH,self.userNameXpath)
-    #     username_field.send_keys(username)
-    #     password_field=self.wait_until_element_is_clickable(By.XPATH,self.passwordXpath)
-        
-    #     password_field.send_keys(password)
-    #     login_button = self.wait_until_element_is_clickable(By.XPATH,self.loginButtonXpath).click()
-    #     # time.sleep(2)
-        
-    #     #checking login
-    #     error = self.wait_until_element_is_visible(By.XPATH,self.errorXpath)
-    #     error_message=error.text
-        
-    #     if error_message:
-    #         print("Login failed!")
-    #         print("Error Message: ",error_message)
-    #         # Take screenshot
-    #         self.driver.save_screenshot("login_failed.png")
-    #         print("Screenshot save: login_failed.png")
-                    
-    #     else:
-    #         print("Login successfull")
+    def loginPage(self, username, password):
+        self.clickMyAccount()
+        self.clickLoginTab()
+        self.sendUserName(username)
+        self.sendPassword(password)
+
+    

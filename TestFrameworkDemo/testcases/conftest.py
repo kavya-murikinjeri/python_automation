@@ -1,18 +1,32 @@
 import pytest
 from selenium import webdriver
 from selenium.webdriver.support.wait import WebDriverWait
-from selenium.webdriver.common.action_chains import ActionChains
+
 
 @pytest.fixture(scope="class")
-def setup(request):
-    driver = webdriver.Chrome()
-    # wait=WebDriverWait(driver,20)
+def setup(request,browser, url):
+    if browser == "chrome":
+        driver = webdriver.Chrome()
+    elif browser == "edge":
+        driver = webdriver.Edge()
+    elif browser == "ff":
+        driver = webdriver.firefox()
+    else:
+        print("provide a valid browser")
+    
     driver.implicitly_wait(10)
-    ac=ActionChains(driver)
     request.cls.driver=driver
-    # request.cls.wait=wait
-    request.cls.ac=ac
-    driver.get("https://tutorialsninja.com/demo/")
+    driver.get(url)
     driver.maximize_window()
     yield
     driver.close()
+
+def pytest_addoption(parser):
+    parser.addoption("--browser")
+    parser.addoption("--url")
+@pytest.fixture(scope="class", autouse=True)
+def browser(request):
+    return request.config.getoption("--browser")
+@pytest.fixture(scope="class", autouse=True)
+def url(request):
+    return request.config.getoption("--url")

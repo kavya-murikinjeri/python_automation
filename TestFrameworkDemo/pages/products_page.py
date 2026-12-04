@@ -36,23 +36,13 @@ class Prooducts(BaseDriver):
                 break
         time.sleep(3)
 
+    def addToCart(self, category_name, product_name):
+        self.productCategorySelection(category_name)
+        self.addProductsToCart(product_name)
+
 
 
 
 
     
-    # def productSelection(self, category_name):
-    #     items_list=self.wait_for_presence_of_all_elements(By.XPATH,self.itemsListXpath)
-    #     print(len(items_list))
-    #     for item in items_list:
-    #         if item.text == category_name:
-    #             item.click()
-    #             break
-    #     time.sleep(2)
-    # def productAddition(self, product_name ):
-    #     products=self.wait_for_presence_of_all_elements(By.XPATH,self.productsXpath)
-    #     for product in products:
-    #         if product.text == product_name:
-    #             self.wait_until_element_is_clickable(By.XPATH,self.requiredProductXpath).click()
-    #             break
-    #     time.sleep(3)
+    
